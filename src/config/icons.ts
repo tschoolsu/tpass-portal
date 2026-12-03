@@ -21,6 +21,7 @@ import {
   Trophy,
   Wrench,
   Scale,
+  Link2,
 } from "lucide-react";
 
 export const ICON_MAP: Record<string, React.ElementType> = {
@@ -41,6 +42,7 @@ export const ICON_MAP: Record<string, React.ElementType> = {
   Trophy,
   Wrench,
   Scale,
+  Link2,
 };
 
 export const ICON_NAMES = Object.keys(ICON_MAP);

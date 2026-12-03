@@ -38,6 +38,10 @@ export default async function HomePage({
   // 選舉橫幅只給登入、且沒被 vote 停權的人看——被停權的人點進去也只會撞牆。
   const showElections = session ? tpass.permOf(session, "vote").read : false;
 
+  // audience:"staff" 的卡片只給在該服務有 moderator/admin 的人；未登入一律不顯示。
+  const canSee = (s: (typeof services)[number]) =>
+    s.audience === "all" || (session !== null && tpass.permOf(session, s.id).role !== "default");
+
   return (
     <>
       <Header
@@ -68,9 +72,9 @@ export default async function HomePage({
         />
 
         <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12 flex flex-col gap-10">
-          {/* 清單已由 registry 過濾（enabled + deployed + 有卡片資訊），這裡只依 category 分區，不再自己篩。 */}
+          {/* 清單已由 registry 過濾（enabled + deployed + 有卡片資訊），這裡只依 category 分區與 audience 篩。 */}
           {CATEGORY_SECTIONS.map(({ key, label }) => {
-            const sectionServices = services.filter((s) => s.category === key);
+            const sectionServices = services.filter((s) => s.category === key && canSee(s));
             if (sectionServices.length === 0) return null;
             return (
               <div key={key}>

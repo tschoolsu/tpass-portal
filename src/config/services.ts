@@ -10,6 +10,9 @@ import { portalConfig } from "@/config/portal";
 
 export type ServiceTone = "green" | "blue" | "orange" | "violet" | "rose";
 export type ServiceCategory = "governance" | "service" | "event";
+// all：登入的人都看得到。staff：只給在該服務握有 moderator/admin 的人（學生會內部工具）。
+// 只是不放卡片，不是門禁——真正的守門在服務自己的 require* guard。
+export type ServiceAudience = "all" | "staff";
 
 export interface Service {
   // ＝ services.json 的服務 id ＝ auth permissions claim 的 key——查該服務的
@@ -20,6 +23,7 @@ export interface Service {
   icon: string;
   tone: ServiceTone;
   category: ServiceCategory;
+  audience: ServiceAudience;
 }
 
 // 大廳分區的順序與標題。治理排最前——會員大會、選舉這類正式流程時效性高，
@@ -48,6 +52,7 @@ function toCard(s: RegistryService): Service {
     icon: s.portal!.icon,
     tone: s.portal!.tone as ServiceTone,
     category: s.portal!.category as ServiceCategory,
+    audience: (s.portal!.audience ?? "all") as ServiceAudience,
   };
 }
 

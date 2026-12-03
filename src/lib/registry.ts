@@ -12,6 +12,8 @@ export interface RegistryPortalCard {
   icon: string;
   tone: string;
   category: string;
+  // 選填，缺省 "all"。"staff" = 只有在該服務握有 moderator/admin 的人看得到卡片。
+  audience?: string;
 }
 
 export interface RegistryService {
